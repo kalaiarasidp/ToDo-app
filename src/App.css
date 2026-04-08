@@ -1,0 +1,400 @@
+/* ── Tokens ─────────────────────────────────────────────── */
+:root {
+  --bg-body: #0e0e12;
+  --bg-card: #16161c;
+  --bg-card-border: rgba(255, 255, 255, 0.07);
+  --bg-input: #1e1e28;
+  --bg-item: #1a1a24;
+  --bg-item-hover: #1f1f2c;
+
+  --text-primary: #ededf0;
+  --text-secondary: #888898;
+  --text-muted: #55556a;
+
+  --accent: #c8b8f8;
+  --accent-dim: rgba(200, 184, 248, 0.12);
+  --accent-glow: rgba(200, 184, 248, 0.25);
+
+  --badge-low-bg: rgba(74, 222, 128, 0.12);
+  --badge-low-text: #4ade80;
+  --badge-med-bg: rgba(251, 191, 36, 0.12);
+  --badge-med-text: #fbba24;
+  --badge-high-bg: rgba(248, 113, 113, 0.12);
+  --badge-high-text: #f87171;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+
+  --transition: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Body / Layout ──────────────────────────────────────── */
+.app {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 48px 16px 80px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 400ms ease, transform 400ms ease;
+}
+
+.app--mounted {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Card ───────────────────────────────────────────────── */
+.card {
+  width: 100%;
+  max-width: 500px;
+  background: var(--bg-card);
+  border: 1px solid var(--bg-card-border);
+  border-radius: var(--radius-xl);
+  padding: 28px 28px 20px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.03),
+    0 24px 48px rgba(0, 0, 0, 0.5),
+    0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.header-eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.header-title {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.header-count {
+  font-size: 12px;
+  color: var(--text-muted);
+  padding-bottom: 2px;
+}
+
+/* ── Input Row ──────────────────────────────────────────── */
+.input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.input-wrap {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.task-input {
+  width: 100%;
+  padding: 11px 14px 11px 36px;
+  background: var(--bg-input);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.task-input::placeholder {
+  color: var(--text-muted);
+}
+
+.task-input:focus {
+  border-color: rgba(200, 184, 248, 0.35);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.priority-select {
+  padding: 11px 10px;
+  background: var(--bg-input);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color var(--transition);
+}
+
+.priority-select:focus {
+  border-color: rgba(200, 184, 248, 0.35);
+}
+
+.add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius-md);
+  color: #1a0a40;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.add-btn:hover {
+  background: #d8ccfc;
+  box-shadow: 0 4px 16px var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+.add-btn:active {
+  transform: translateY(0);
+}
+
+/* ── Filters ────────────────────────────────────────────── */
+.filters {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.filter-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.filter-btn:hover {
+  color: var(--text-secondary);
+  background: rgba(255,255,255,0.04);
+}
+
+.filter-btn--active {
+  background: var(--accent-dim);
+  border-color: rgba(200, 184, 248, 0.25);
+  color: var(--accent);
+}
+
+.filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 99px;
+  font-size: 10px;
+}
+
+.filter-btn--active .filter-count {
+  background: rgba(200, 184, 248, 0.18);
+}
+
+/* ── Divider ────────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: rgba(255,255,255,0.05);
+  margin-bottom: 12px;
+}
+
+/* ── Todo List ──────────────────────────────────────────── */
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 40px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 36px 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* ── Todo Item ──────────────────────────────────────────── */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  background: var(--bg-item);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: var(--radius-md);
+  animation: fadeSlideIn 220ms ease both;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.todo-item:hover {
+  background: var(--bg-item-hover);
+  border-color: rgba(255,255,255,0.07);
+}
+
+.todo-item:hover .delete-btn {
+  opacity: 1;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Checkbox ───────────────────────────────────────────── */
+.check-btn {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.18);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition);
+  color: white;
+}
+
+.check-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.check-btn--checked {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a0a40;
+}
+
+/* ── Text ───────────────────────────────────────────────── */
+.todo-text {
+  flex: 1;
+  font-size: 14px;
+  color: var(--text-primary);
+  line-height: 1.4;
+  cursor: text;
+}
+
+.todo-text--done {
+  text-decoration: line-through;
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.edit-input {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(200, 184, 248, 0.3);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 14px;
+  padding: 4px 8px;
+  outline: none;
+}
+
+/* ── Badge ──────────────────────────────────────────────── */
+.badge {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.badge--low    { background: var(--badge-low-bg);  color: var(--badge-low-text); }
+.badge--medium { background: var(--badge-med-bg);  color: var(--badge-med-text); }
+.badge--high   { background: var(--badge-high-bg); color: var(--badge-high-text); }
+
+/* ── Delete Btn ─────────────────────────────────────────── */
+.delete-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: all var(--transition);
+}
+
+.delete-btn:hover {
+  background: rgba(248,113,113,0.12);
+  color: #f87171;
+}
+
+/* ── Footer ─────────────────────────────────────────────── */
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.clear-btn {
+  background: transparent;
+  border: none;
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+}
+
+.clear-btn:hover {
+  color: var(--text-secondary);
+  background: rgba(255,255,255,0.05);
+}
